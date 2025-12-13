@@ -14,7 +14,12 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "LedgerLens needs camera access to scan receipts for OCR processing.",
+        "NSPhotoLibraryUsageDescription": "LedgerLens needs access to your photos to let you pick receipts."
+      }
     },
     "android": {
       "adaptiveIcon": {

@@ -5,6 +5,10 @@ export interface ParsedReceipt {
 }
 
 export function parseReceipt(ocrText: string): ParsedReceipt {
+    console.log('=== RECEIPT PARSER ===');
+    console.log('Input text length:', ocrText.length);
+    console.log('Input text:', ocrText);
+
     const lines = ocrText.split('\n');
     const result: ParsedReceipt = {};
 
@@ -14,12 +18,16 @@ export function parseReceipt(ocrText: string): ParsedReceipt {
     const priceRegex = /\$?\s?(\d+\.\d{2})/g;
     let maxPrice = 0;
     let match;
+    const allPrices: number[] = [];
     while ((match = priceRegex.exec(ocrText)) !== null) {
         const val = parseFloat(match[1]);
+        allPrices.push(val);
         if (val > maxPrice && val < 10000) { // arbitrary cap to avoid noise
             maxPrice = val;
         }
     }
+    console.log('All prices found:', allPrices);
+    console.log('Max price:', maxPrice);
     if (maxPrice > 0) result.price = maxPrice;
 
     // 2. Extract Date
@@ -42,5 +50,6 @@ export function parseReceipt(ocrText: string): ParsedReceipt {
         }
     }
 
+    console.log('Parsed result:', result);
     return result;
 }
